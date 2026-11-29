@@ -9,6 +9,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - CI: all GitHub actions pinned to commit SHAs instead of tags; actionlint runs from the shared
   action in `github-config-security-workflow` with checksum check (security workflow v1.2.1).
 
+### Fixed
+
+- `lg-parcels`: a DPD time window ("dass Ihr Paket zugestellt wird zwischen …") showed as "Delivered"; German verb-last wording now counts as a scheduled delivery.
+
 ### Added
 
 - `lg-parcels`: parcels from the Parcel integration with a summary sentence instead of a count, a four-step track per parcel, the history on tap, and adding a parcel in place with carrier detection.
