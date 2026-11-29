@@ -103,6 +103,10 @@ test('event texts: known carrier phrases are translated, the rest stays as sent'
   assert.equal(tr('Versender hat einen Aufkleber erstellt, UPS hat das Paket noch nicht erhalten.'), 'Label erstellt, noch nicht beim Paketdienst');
   assert.equal(tr('Out for delivery'), 'In Zustellung');
   assert.equal(tr('Your package will be delivered tomorrow'), 'Zustellung geplant', 'a future delivery is not "delivered"');
+  assert.equal(tr('Wir informierten Sie per E-Mail dass Ihr Paket zugestellt wird zwischen 13:23 und 15:23'),
+    'Zustellung geplant', 'DPD time window, verb last: not "delivered"');
+  assert.equal(tr('Ihr Paket soll morgen zugestellt werden'), 'Zustellung geplant');
+  assert.equal(tr('Ihr Paket wurde zugestellt'), 'Zugestellt');
   assert.equal(tr('Die Sendung konnte nicht zugestellt werden'), 'Zustellung nicht möglich');
   assert.equal(tr('Die Sendung wurde erfolgreich zugestellt.', 'en'), 'Delivered');
   assert.equal(tr('Something only this carrier says'), 'Something only this carrier says');

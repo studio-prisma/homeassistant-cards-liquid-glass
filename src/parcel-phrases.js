@@ -27,7 +27,9 @@ export const PARCEL_PHRASES = [
   {
     key: 'scheduled',
     de: 'Zustellung geplant', en: 'Delivery scheduled',
-    match: /will be delivered|to be delivered|expected (delivery|to be delivered)|scheduled for delivery|estimated delivery|wird [^.]*zugestellt|voraussichtliche zustellung|zustellung (geplant|voraussichtlich)|consegna prevista/i,
+    // German puts the verb last in subordinate clauses: DPD writes "dass Ihr Paket
+    // zugestellt wird zwischen 13:23 und 15:23", which is a time window, not a delivery.
+    match: /will be delivered|to be delivered|expected (delivery|to be delivered)|scheduled for delivery|estimated delivery|wird [^.]*zugestellt|zugestellt (wird|werden)\b|voraussichtliche zustellung|zustellung (geplant|voraussichtlich)|consegna prevista/i,
   },
   {
     key: 'delivered',
