@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- `lg-status`: read-only status page for a server or any other system: one sentence, a strip of areas with their last 24 hours, rows sorted by urgency, details with next step and daily bars. Keeps the last known rows when the system stops answering.
 - `lg-parcels`: parcels from the Parcel integration with a summary sentence instead of a count, a four-step track per parcel, the history on tap, and adding a parcel in place with carrier detection.
 - `lg-parcels`: at most `max` parcels (default 3), the rest behind "Show N more"; expanded rows are compact and fold back after two minutes without input.
 - `lg-parcels`: common carrier event texts translated to German or English (original on hover); dates in words without a year (Amazon) read correctly; dates without a time show no time.

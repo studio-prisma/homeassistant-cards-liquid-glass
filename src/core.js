@@ -12,6 +12,7 @@
  *   custom:lg-stat      one big number with a history sparkline
  *   custom:lg-nav       bottom bar on phones, pill row on wide screens
  *   custom:lg-parcels   parcels with status track, history and adding in place
+ *   custom:lg-status    status page: one sentence, areas with 24 hours, list and details
  *
  * Every card accepts `size: large` for wall displays.
  * All text that comes from Home Assistant (names, states) is written with
@@ -34,6 +35,16 @@ export const STRINGS = {
     morning: 'Morning', day: 'Day', evening: 'Evening', night: 'Night',
     good_morning: 'Good morning', good_day: 'Good afternoon', good_evening: 'Good evening', good_night: 'Good night',
     calm: 'All quiet.', one_open: 'All quiet. One thing is open.', n_open: 'things are open.',
+    status_unknown: 'Unknown', status_ok: 'Good', status_warn: 'Soon', status_bad: 'Now',
+    status_l_ok: 'In order', status_l_bad: 'Act now', status_l_warn: 'Act soon', status_l_wait: 'Watching', status_l_none: 'Not up to date',
+    status_g_now: 'Act now', status_g_soon: 'Soon', status_g_responding: 'Responding', status_g_watching: 'Watching', status_g_fine: 'In order', status_g_last_known: 'Last known state',
+    status_all_good: 'All good. Nothing to do.', status_all_checks: 'All checks in order', status_as_of: 'As of', status_since: 'Since',
+    status_offline: 'No answer.', status_before: 'The values below are from before.', status_no_connection: 'No connection to', status_last_answer: 'Last data',
+    status_partial: 'Not every check is up to date.', status_partial_hint: 'Unknown areas are marked grey.', status_attention: 'Something needs attention.',
+    status_n_now: 'urgent', status_n_soon: 'can wait', status_strip: 'Areas with the last 24 hours', status_24h: 'Last 24 hours',
+    status_h_trouble: 'h with trouble', status_h_gap: 'h without data', status_h_clear: 'nothing unusual',
+    status_checks: 'Checks', status_all_areas: 'All areas', status_no_rows: 'No details available.', status_overview: 'Overview', status_details: 'Details',
+    status_next: 'Next step', status_thousands: 'thousands', status_open: 'Open',
   },
   de: {
     on: 'An', off: 'Aus', light: 'Lampe', lights: 'Lampen', no_lights: 'Keine Lampen', unavailable: 'Nicht erreichbar',
@@ -46,6 +57,16 @@ export const STRINGS = {
     morning: 'Morgen', day: 'Tag', evening: 'Abend', night: 'Nacht',
     good_morning: 'Guten Morgen', good_day: 'Guten Tag', good_evening: 'Guten Abend', good_night: 'Gute Nacht',
     calm: 'Alles ruhig.', one_open: 'Alles ruhig. Eine Sache ist offen.', n_open: 'Dinge sind offen.',
+    status_unknown: 'Unbekannt', status_ok: 'Gut', status_warn: 'Bald', status_bad: 'Jetzt',
+    status_l_ok: 'In Ordnung', status_l_bad: 'Jetzt handeln', status_l_warn: 'Bald handeln', status_l_wait: 'Im Blick', status_l_none: 'Nicht aktuell',
+    status_g_now: 'Jetzt handeln', status_g_soon: 'Bald', status_g_responding: 'Antwortet', status_g_watching: 'Im Blick', status_g_fine: 'In Ordnung', status_g_last_known: 'Letzter bekannter Stand',
+    status_all_good: 'Alles läuft. Nichts zu tun.', status_all_checks: 'Alle Prüfungen in Ordnung', status_as_of: 'Stand', status_since: 'Seit',
+    status_offline: 'Keine Antwort.', status_before: 'Die Werte unten sind von davor.', status_no_connection: 'Keine Verbindung zu', status_last_answer: 'Letzte Daten',
+    status_partial: 'Nicht alle Prüfungen sind aktuell.', status_partial_hint: 'Unbekannte Bereiche sind grau.', status_attention: 'Etwas braucht Aufmerksamkeit.',
+    status_n_now: 'dringend', status_n_soon: 'mit Zeit', status_strip: 'Bereiche mit den letzten 24 Stunden', status_24h: 'Letzte 24 Stunden',
+    status_h_trouble: 'Std. mit Auffälligkeit', status_h_gap: 'Std. ohne Daten', status_h_clear: 'ohne Auffälligkeit',
+    status_checks: 'Prüfungen', status_all_areas: 'Alle Bereiche', status_no_rows: 'Keine Details vorhanden.', status_overview: 'Übersicht', status_details: 'Details',
+    status_next: 'Nächster Schritt', status_thousands: 'Tausend', status_open: 'Öffnen',
   },
 };
 

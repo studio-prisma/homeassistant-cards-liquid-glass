@@ -51,6 +51,7 @@ const ROUND_TRIPS = {
   'lg-agenda': { entities: ['calendar.a', 'calendar.b'], days: 3, exclude: '^Private$', title: 'Week' },
   'lg-energy': { statistics: ['sensor.a', 'sensor.b'], show_top: false, title: 'Strom' },
   'lg-parcels': { entity: 'sensor.parcels_raw', device_id: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4', keep_days: 1, max: 4, hide_empty: true, title: 'Post' },
+  'lg-status': { title: 'Server is fine.', source: 'binary_sensor.server_online', updated: 'sensor.server_checked', link: '/dash/server', link_label: 'Open server', areas: [{ entity: 'sensor.area_alarm', name: 'Alarm' }, { entity: 'sensor.area_dns' }], charts: [{ entity: 'sensor.queries', name: 'Queries', row: 'filter' }] },
   'lg-idle': { after: 90, path: '/dash/calm', dim_after: '22:00', dim_before: '06:00', dim_opacity: 0.4, users: ['wall'] },
   'lg-column': { dock: 1, fill: false, cards: [{ type: 'custom:lg-now', show_header: false, items: [{ title: 'A' }] }, { type: 'custom:lg-rooms', all_off: true, areas: ['living'] }, { type: 'custom:lg-headline', chips_position: 'below' }] },
 };

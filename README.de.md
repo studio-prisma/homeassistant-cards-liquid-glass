@@ -21,6 +21,7 @@ Eine Datei, kein Build auf deiner Seite, zur Laufzeit keine fremden Bibliotheken
 | `custom:lg-agenda` | Anstehende Termine, nach Tagen gruppiert (heute, morgen, …) |
 | `custom:lg-energy` | Energie heute, diese Woche und diesen Monat, jeweils gegen den Vorzeitraum bis zum gleichen Stand; Kurve heute über gestern; größter Verbraucher |
 | `custom:lg-parcels` | Sendungen aus der Parcel-Integration: ein Satz zur Lage, Fortschritt in vier Schritten pro Sendung, Verlauf per Tippen, Hinzufügen direkt in der Karte |
+| `custom:lg-status` | Statusseite für einen Server oder ein anderes System: ein Satz, Bereiche mit den letzten 24 Stunden, Zeilen nach Dringlichkeit, Details mit nächstem Schritt. Nur lesend |
 | `custom:lg-idle` | Keine sichtbare Karte: öffnet nach Inaktivität eine ruhige Ansicht, Tippen führt zurück, dimmt nachts |
 | `custom:lg-column` | Hohes Glas-Panel mit anderen Karten; auf breiten Bildschirmen reicht es bis zum unteren Fensterrand und dockt die letzten Karten unten an |
 
@@ -217,6 +218,41 @@ statistics: [sensor.kueche_energie, sensor.buero_energie]   # optional
 Ohne `statistics` addiert die Karte die obersten Geräte aus den Energie-Einstellungen (Geräte, die nicht in einem anderen enthalten sind); gibt es keine, nimmt sie den Netzzähler. Verglichen wird mit gestern bis zur gleichen Uhrzeit, mit der Vorwoche bis zum gleichen Wochentag und mit dem Vormonat bis zum gleichen Tag. Die Statistik wird alle zehn Minuten gelesen.
 
 `lg-list` hat außerdem `zero_text` je Zeile (Text statt „0 parcels“) und `warn: {entity, when, text, label}`: trifft die Regel zu, wird die Karte bernsteinfarben, zeigt den Text als Hinweisband und das Label oben rechts. Mit `mode_entity` steht oben rechts sonst `mode_label` (Standard „direkt“).
+
+### lg-status
+
+Eine Seite nur zum Ansehen, die den Zustand eines Systems zeigt. Am besten in einer eigenen Ansicht.
+
+```yaml
+type: custom:lg-status
+title: Der Server läuft. Nichts zu tun.
+title_offline: Der Server antwortet nicht.
+offline_hint: In der Konsole des Anbieters nachsehen.
+source: binary_sensor.server_online      # „on“, solange das System antwortet
+source_name: Server
+updated: sensor.server_last_check        # Zeitpunkt der letzten Prüfung
+link: https://server.example.com         # oder ein Pfad wie /dash/server
+link_label: Server öffnen
+areas:
+  - entity: sensor.server_area_alarm
+    name: Alarm
+  - entity: sensor.server_area_dns
+    name: DNS
+charts:                                  # Tagesbalken in den Details einer Zeile
+  - entity: sensor.dns_queries
+    name: Anfragen
+    row: filter
+```
+
+Jeder Bereich ist eine Entität, zum Beispiel ein REST- oder Template-Sensor. Der Zustand ist `ok`, `warn` oder `bad`; alles andere gilt als unbekannt und nie als gut. Zwei Attribute füllen die Seite:
+
+| Attribut | Inhalt |
+|---|---|
+| `value` | kurzer Text im Streifen, zum Beispiel `Schützt` |
+| `rows` | Liste der Zeilen: `id`, `state` (`ok`, `wait`, `warn`, `bad`), `title`, dazu optional `text`, `next` (nächster Schritt) und `facts` (Liste aus `[Name, Wert]`) |
+| `live` | optional, `true` blendet für diesen Bereich den Zeitpunkt der letzten Prüfung aus |
+
+Der Streifen liest den Verlauf der Bereichs-Entitäten, die Balken lesen die Langzeitstatistik (`mean` oder `change`). Fällt ein Bereich aus, bleiben seine letzten Zeilen unter „Letzter bekannter Stand“ sichtbar.
 
 ### lg-parcels
 

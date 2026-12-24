@@ -49,6 +49,9 @@ const LABELS = {
     dock: 'Number of cards docked at the bottom', cards: 'Cards in this column',
     entities: 'Calendars', days: 'Days to show', exclude_events: 'Hide events whose title matches (regular expression)',
     parcel_entity: 'Parcel raw shipment data sensor', device_id: 'Parcel device (enables adding parcels)', keep_days: 'Keep delivered parcels for days',
+    source: 'Entity that is on while the system answers', source_name: 'Name of the system', updated: 'Time of the last check (entity)',
+    title_offline: 'Sentence while there is no answer', offline_hint: 'Next step while there is no answer', status_title: 'Sentence when all is well',
+    link: 'Button opens (path or https address)', link_label: 'Button text', charts: 'Daily bars in the details', row: 'Id of the row',
     show_steps: 'Show the progress steps', hide_empty: 'Hide the card when there are no parcels',
   },
   de: {
@@ -86,6 +89,9 @@ const LABELS = {
     dock: 'Anzahl Karten, die unten angedockt sind', cards: 'Karten in dieser Spalte',
     entities: 'Kalender', days: 'Anzahl Tage', exclude_events: 'Termine ausblenden, deren Titel passt (regulärer Ausdruck)',
     parcel_entity: 'Rohdaten-Sensor der Parcel-Integration', device_id: 'Parcel-Gerät (erlaubt das Hinzufügen)', keep_days: 'Zugestellte Sendungen so viele Tage zeigen',
+    source: 'Entität, die an ist, solange das System antwortet', source_name: 'Name des Systems', updated: 'Zeitpunkt der letzten Prüfung (Entität)',
+    title_offline: 'Satz, wenn nichts antwortet', offline_hint: 'Nächster Schritt, wenn nichts antwortet', status_title: 'Satz, wenn alles gut ist',
+    link: 'Knopf öffnet (Pfad oder https-Adresse)', link_label: 'Text des Knopfs', charts: 'Tagesbalken in den Details', row: 'Id der Zeile',
     show_steps: 'Fortschrittsschritte anzeigen', hide_empty: 'Karte ausblenden, wenn keine Sendungen da sind',
   },
 };
@@ -407,6 +413,22 @@ export const SPECS = {
       { name: 'show_steps', selector: bool },
       { name: 'hide_empty', selector: bool },
       { name: 'empty_text', selector: text },
+    ],
+  },
+  'lg-status': {
+    defaults: () => ({}),
+    lists: { areas: 'plain', charts: 'plain' },
+    schema: (hass) => [
+      { name: 'title', selector: text, label_key: 'status_title' },
+      { name: 'title_offline', selector: text },
+      { name: 'offline_hint', selector: text },
+      { name: 'source', selector: entity('binary_sensor') },
+      { name: 'source_name', selector: text },
+      { name: 'updated', selector: entity('sensor') },
+      { name: 'link', selector: text },
+      { name: 'link_label', selector: text },
+      list('areas', 'name', 'entity', { entity: sub(hass, 'entity', entity(), true), name: sub(hass, 'name', text) }),
+      list('charts', 'name', 'entity', { entity: sub(hass, 'entity', entity('sensor'), true), name: sub(hass, 'name', text), row: sub(hass, 'row', text, true) }),
     ],
   },
   'lg-idle': {
