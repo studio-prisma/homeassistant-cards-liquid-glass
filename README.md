@@ -21,6 +21,7 @@ One file, no build tools on your side, no third-party libraries at runtime. The 
 | `custom:lg-agenda` | Upcoming calendar events grouped by day (today, tomorrow, …) |
 | `custom:lg-energy` | Energy today, this week and this month, each against the previous period up to the same point; today's curve over yesterday's; largest consumer |
 | `custom:lg-parcels` | Parcels from the Parcel integration: one sentence on what is going on, a four-step track per parcel, history on tap, adding a parcel in place |
+| `custom:lg-status` | Status page for a server or another system: one sentence, areas with their last 24 hours, rows sorted by urgency, details with the next step. Read only |
 | `custom:lg-idle` | No visible card: opens a calm view after inactivity, a tap returns, dims the screen at night |
 | `custom:lg-column` | Tall glass panel holding other cards; on wide screens it reaches the bottom of the window and docks its last cards at the bottom |
 
@@ -217,6 +218,41 @@ statistics: [sensor.kitchen_energy, sensor.office_energy]   # optional
 Without `statistics` the card adds up the top-level devices of the energy settings (devices not included in another one); without those it uses the grid meter. Trends compare with yesterday up to the same time, the previous week up to the same weekday and time, and the previous month up to the same day. Statistics are read every ten minutes.
 
 `lg-list` also has `zero_text` per row (text instead of "0 parcels") and `warn: {entity, when, text, label}`: when the rule matches, the card turns amber, shows the text as a banner and the label at the top right. With `mode_entity` the top right shows `mode_label` (default "direct") otherwise.
+
+### lg-status
+
+A read-only page for the state of a system. Give it its own dashboard view.
+
+```yaml
+type: custom:lg-status
+title: The server is fine. Nothing to do.
+title_offline: The server does not answer.
+offline_hint: Check the console of the hosting provider.
+source: binary_sensor.server_online      # "on" while the system answers
+source_name: the server
+updated: sensor.server_last_check        # timestamp of the last check
+link: https://server.example.com         # or a path such as /dash/server
+link_label: Open server
+areas:
+  - entity: sensor.server_area_alarm
+    name: Alarm
+  - entity: sensor.server_area_dns
+    name: DNS
+charts:                                  # daily bars in the details of a row
+  - entity: sensor.dns_queries
+    name: Queries
+    row: filter
+```
+
+Every area is one entity, for example a REST or template sensor. Its state is `ok`, `warn` or `bad`; anything else counts as unknown and never as good. Two attributes fill the page:
+
+| Attribute | Content |
+|---|---|
+| `value` | short text in the strip, for example `Protected` |
+| `rows` | list of rows: `id`, `state` (`ok`, `wait`, `warn`, `bad`), `title`, and optionally `text`, `next` (next step) and `facts` (list of `[name, value]`) |
+| `live` | optional, `true` hides the time of the last check for this area |
+
+The strip reads the history of the area entities, the bars read long-term statistics (`mean` or `change`). When an area becomes unavailable, its last rows stay visible under "Last known state".
 
 ### lg-parcels
 

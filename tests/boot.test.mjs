@@ -102,6 +102,7 @@ const CONFIGS = {
   'lg-agenda': { entities: ['calendar.home', 'calendar.work'], exclude: '^Private$' },
   'lg-idle': { after: 120, path: '/dash/calm' },
   'lg-energy': { statistics: ['sensor.meter_a', 'sensor.meter_b'] },
+  'lg-status': { source: 'binary_sensor.server_online', updated: 'sensor.server_checked', link: 'https://server.example', areas: [{ entity: 'sensor.area_alarm', name: 'Alarm' }, { entity: 'sensor.area_dns', name: 'DNS' }], charts: [{ entity: 'sensor.queries', name: 'Queries', row: 'filter' }] },
   'lg-parcels': { entity: 'sensor.parcels_raw', device_id: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4' },
 };
 
