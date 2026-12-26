@@ -4,7 +4,9 @@ on:
   push:
     branches:
       - main
+  # Drafts do not run; checks start with ready_for_review.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +15,7 @@ permissions:
 jobs:
   test:
     name: Lint, build, test (Node ${{ matrix.node }})
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -49,6 +52,7 @@ jobs:
   # on. With 0.2.0, add `hacs` back to the needs of the Gate job and drop continue-on-error.
   hacs:
     name: HACS Validation
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -71,6 +75,7 @@ jobs:
 
   actionlint:
     name: Workflow lint
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -106,6 +111,7 @@ jobs:
   # Central security scan: gitleaks, TruffleHog, Trivy, Semgrep (all blocking).
   # Pinned to the commit of the release tag named in the comment.
   security:
+    if: ${{ github.event.pull_request.draft != true }}
     uses: studio-prisma/github-config-security-workflow/.github/workflows/security.yml@7066ce251f8ab46feca9e81763affbe39ca6367c # v1.5.1
     # security-events: write for the upload of full-scan results to code scanning.
     permissions:
@@ -122,10 +128,11 @@ jobs:
   # Single aggregating context for the branch ruleset. Every studio-prisma repo
   # requires exactly one check named "Gate".
   gate:
-    name: Gate
+    # Other name on drafts: a skipped "Gate" must not count as passed.
+    name: ${{ github.event.pull_request.draft && 'Gate (draft)' || 'Gate' }}
     runs-on: ubuntu-latest
     needs: [test, actionlint, security]
-    if: always()
+    if: ${{ always() && github.event.pull_request.draft != true }}
     steps:
       - name: Fail unless every job succeeded
         if: >-
